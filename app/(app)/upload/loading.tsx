@@ -6,7 +6,7 @@ export default function UploadLoading() {
       <p className="sr-only" role="status">טוען...</p>
       <PageHeaderSkeleton />
       <div className="max-w-xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="h-56 w-full animate-pulse rounded-xl border border-zinc-800 bg-zinc-900" />
+        <div className="h-56 w-full animate-pulse motion-reduce:animate-none rounded-xl border border-zinc-800 bg-zinc-900" />
       </div>
     </main>
   );

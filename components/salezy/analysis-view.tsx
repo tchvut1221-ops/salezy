@@ -325,7 +325,7 @@ function Progress({
                 }`}
               />
               <span
-                className={`mt-2 text-xs ${
+                className={`mt-2 text-caption font-medium ${
                   i <= current ? "text-primary" : "text-zinc-500"
                 }`}
               >
@@ -335,13 +335,12 @@ function Progress({
           ))}
         </div>
         <LoadingMessages status={status} />
-        <p className="mt-2 text-center text-xs text-zinc-600">
+        <p className="mt-2 text-center text-caption text-zinc-500">
           אפשר להישאר בדף, הוא יתעדכן אוטומטית.
         </p>
       </div>
       <div className="mt-4 flex justify-center gap-3">
         <StopAnalysisButton analysisId={analysisId} />
-        <DeleteAnalysisButton analysisId={analysisId} />
       </div>
       <ResultSkeleton />
     </div>

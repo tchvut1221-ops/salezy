@@ -9,7 +9,7 @@ export default function PatternsLoading() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="h-64 w-full animate-pulse rounded-xl border border-zinc-800 bg-zinc-900"
+            className="h-64 w-full animate-pulse motion-reduce:animate-none rounded-xl border border-zinc-800 bg-zinc-900"
           />
         ))}
       </div>

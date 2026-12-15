@@ -281,7 +281,7 @@ export function Meter({
 
 /** Shimmer placeholder rectangle. Compose with sizing: `<Skeleton className="h-4 w-24" />`. */
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={`animate-pulse rounded-md bg-zinc-800 ${className ?? ""}`} />;
+  return <div className={`animate-pulse motion-reduce:animate-none rounded-md bg-zinc-800 ${className ?? ""}`} />;
 }
 
 /**

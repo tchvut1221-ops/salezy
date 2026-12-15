@@ -1,4 +1,4 @@
-const shimmer = "animate-pulse rounded-md bg-zinc-800";
+const shimmer = "animate-pulse motion-reduce:animate-none rounded-md bg-zinc-800";
 
 const SECTION_TITLES = ["שיחת המכירה", "Follow-up", "סגנון הלקוח", "Scorecard שלך"];
 

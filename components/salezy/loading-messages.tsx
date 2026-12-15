@@ -71,9 +71,9 @@ function Rotator({
 
   return (
     <div className="mt-6 text-center">
-      <p className="animate-pulse text-sm text-zinc-400">{messages[index]}</p>
+      <p className="text-sm leading-relaxed text-zinc-400">{messages[index]}</p>
       {ETA_BY_STATUS[status] && (
-        <p className="mt-1 text-xs text-zinc-600">{ETA_BY_STATUS[status]}</p>
+        <p className="mt-1 text-caption text-zinc-500">{ETA_BY_STATUS[status]}</p>
       )}
     </div>
   );

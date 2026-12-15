@@ -57,7 +57,7 @@ export default function DashboardLoading() {
                 <Skeleton className="h-3 w-20" />
               </div>
               <Skeleton className="h-6 w-8" />
-              <div className="h-6 w-16 animate-pulse rounded-full bg-zinc-800" />
+              <div className="h-6 w-16 animate-pulse motion-reduce:animate-none rounded-full bg-zinc-800" />
             </div>
           ))}
         </div>
