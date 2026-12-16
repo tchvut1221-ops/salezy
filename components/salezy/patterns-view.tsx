@@ -36,9 +36,9 @@ import {
 import type { PatternsData } from "@/lib/patterns";
 
 const CONSISTENCY_LABEL: Record<string, string> = {
-  stable: "אתה עקבי — עקביות היא סמן היכר של מצטיינים (Gong Labs)",
+  stable: "אתה עקבי. עקביות היא סמן היכר של מצטיינים (Gong Labs)",
   somewhat_variable: "יחס הדיבור שלך משתנה במידה בין שיחות",
-  highly_variable: "יחס הדיבור שלך משתנה מאוד בין שיחות — נסה לשמור על עקביות",
+  highly_variable: "יחס הדיבור שלך משתנה מאוד בין שיחות. נסה לשמור על עקביות",
 };
 
 // D7: same stagger convention as analysis-sections.tsx's own DELAY helper.
@@ -69,7 +69,7 @@ export function PatternsView({ data }: { data: Extract<PatternsData, { eligible:
   return (
     <div className="space-y-6">
       <div className="animate-fade-up" style={DELAY(0)}>
-        <Panel eyebrow="מגמה" title="ציוני קטגוריות — ממוצע">
+        <Panel eyebrow="מגמה" title="ממוצע ציוני קטגוריות">
           <div className="h-64 w-full" dir="ltr" role="img" aria-label={categorySummary}>
             <div aria-hidden="true" className="h-full w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -154,10 +154,10 @@ export function PatternsView({ data }: { data: Extract<PatternsData, { eligible:
         <Panel eyebrow="עקביות" title="יחס דיבור/הקשבה">
           {data.talkRatioStats ? (
             <div>
-              <p dir="ltr" className="font-mono text-2xl font-bold tabular-nums text-primary">
+              <p dir="ltr" className="font-mono text-2xl font-bold tabular-nums text-foreground">
                 {data.talkRatioStats.average}%
               </p>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm leading-relaxed text-zinc-400">
                 {CONSISTENCY_LABEL[data.talkRatioStats.consistency]}
               </p>
             </div>
@@ -174,14 +174,14 @@ export function PatternsView({ data }: { data: Extract<PatternsData, { eligible:
               {data.findings.map((f) => (
                 <li
                   key={f.id}
-                  className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4 text-sm text-zinc-300"
+                  className="rounded-lg bg-elevated p-4 text-sm leading-relaxed text-zinc-300"
                 >
                   {f.message}
                 </li>
               ))}
             </ul>
           ) : (
-            <EmptyNote>לא זוהו דפוסים חוזרים משמעותיים עדיין — המשך להעלות שיחות.</EmptyNote>
+            <EmptyNote>לא זוהו דפוסים חוזרים משמעותיים עדיין. המשך להעלות שיחות.</EmptyNote>
           )}
         </Panel>
       </div>

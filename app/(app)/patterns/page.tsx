@@ -20,7 +20,7 @@ export default async function PatternsPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="w-full outline-none">
-      <PageHeader title="דפוסים וזיהוי מגמות" back={{ href: "/dashboard", label: "חזרה לדשבורד" }} />
+      <PageHeader title="דפוסים וזיהוי מגמות" />
 
       <div className="max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
       {!data.eligible ? (
