@@ -35,7 +35,7 @@ export function OnboardingChecklist({ steps }: { steps: ChecklistStep[] }) {
                 />
               ) : (
                 <Circle
-                  className="h-4 w-4 shrink-0 text-zinc-600"
+                  className="h-4 w-4 shrink-0 text-border-interactive"
                   strokeWidth={ICON_STROKE_WIDTH}
                   aria-hidden="true"
                 />

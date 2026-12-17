@@ -22,7 +22,7 @@ export default function UploadError({
       className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 py-16 text-center outline-none"
     >
       <Card className="w-full p-8">
-        <h1 className="text-xl font-bold text-foreground">לא הצלחנו לטעון את מסך ההעלאה</h1>
+        <h1 className="text-h2 font-semibold text-foreground">לא הצלחנו לטעון את מסך ההעלאה</h1>
         <p className="mt-2 text-sm leading-relaxed text-zinc-400">
           נתקלנו בתקלה בלתי צפויה. אפשר לנסות שוב — ואם זה חוזר, חזרו לדשבורד.
         </p>
