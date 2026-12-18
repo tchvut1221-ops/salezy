@@ -26,7 +26,7 @@ export function SiteFooter() {
             הצהרת נגישות
           </Link>
         </nav>
-        <p dir="ltr" className="font-mono text-xs tabular-nums text-zinc-600">
+        <p dir="ltr" className="font-mono text-xs tabular-nums text-zinc-500">
           © {new Date().getFullYear()} Salezy
         </p>
       </div>

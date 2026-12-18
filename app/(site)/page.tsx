@@ -116,7 +116,7 @@ export default async function Home() {
             >
               <div className="flex items-center gap-2">
                 <step.icon className="h-5 w-5 text-primary" strokeWidth={1.5} />
-                <span dir="ltr" className="font-mono text-xs text-zinc-600">
+                <span dir="ltr" className="font-mono text-xs text-zinc-500">
                   0{i + 1}
                 </span>
               </div>
