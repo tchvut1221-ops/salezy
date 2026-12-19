@@ -125,7 +125,7 @@ function TalkRatioCard({ talkRatio }: { talkRatio: Scorecard["talkRatio"] }) {
           <Scale className="h-4 w-4 text-zinc-500" strokeWidth={1.5} aria-hidden="true" />
           <h3 className="m-0 text-sm font-medium leading-relaxed text-zinc-100">יחס דיבור / הקשבה</h3>
         </div>
-        <span dir="ltr" className="font-mono text-2xl font-bold tabular-nums text-primary">
+        <span dir="ltr" className="font-mono text-2xl font-bold tabular-nums text-foreground">
           {Math.round(talkRatio.repPercentage)}%
         </span>
       </div>

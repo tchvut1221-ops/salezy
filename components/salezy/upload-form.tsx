@@ -179,7 +179,7 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
         ההעלאה. התמלול והניתוח נשמרים עד שתמחקו אותם.
       </p>
       {hasNoAnalyses && (
-        <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+        <p className="mt-4 text-sm leading-relaxed text-pretty text-zinc-300">
           זו ההעלאה הראשונה שלכם. עוד רגע יהיה לכם ניתוח מלא של השיחה.
         </p>
       )}

@@ -585,7 +585,7 @@ function TurnRow({
           {badges.map((badge) => (
             <li
               key={badge.kind}
-              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs ring-1 ring-inset ${badge.chipClass}`}
+              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption ring-1 ring-inset ${badge.chipClass}`}
             >
               <BadgeIcon kind={badge.kind} />
               {badge.label}

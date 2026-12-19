@@ -407,28 +407,6 @@ function ProgressCounter({ opened, total }: { opened: number; total: number }) {
   );
 }
 
-export function HighlightRow({
-  tone,
-  label,
-  text,
-}: {
-  tone: "positive" | "negative";
-  label: string;
-  text: string;
-}) {
-  const dot = tone === "positive" ? "bg-score-high" : "bg-score-low";
-  const head = tone === "positive" ? "text-score-high" : "text-score-low";
-  return (
-    <div className="flex gap-2 text-sm">
-      <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} />
-      <p className="text-zinc-300">
-        <span className={`font-medium ${head}`}>{label}: </span>
-        {text}
-      </p>
-    </div>
-  );
-}
-
 /**
  * Self-contained: owns the "למה זיהיתי ככה?" reveal, separate from the
  * section's own "פרטים נוספים" toggle. Shows only the first 2 signals up

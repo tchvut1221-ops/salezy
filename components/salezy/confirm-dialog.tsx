@@ -115,7 +115,7 @@ export function ConfirmDialog({
           </Dialog.Title>
 
           {description && (
-            <Dialog.Description className="mt-2 text-sm leading-relaxed text-zinc-400">
+            <Dialog.Description className="mt-2 text-sm leading-relaxed text-pretty text-zinc-400">
               {description}
             </Dialog.Description>
           )}

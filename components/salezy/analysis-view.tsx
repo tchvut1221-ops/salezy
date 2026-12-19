@@ -179,8 +179,8 @@ export function AnalysisView({
               aria-hidden="true"
             />
             <div className="flex-1">
-              <p className="text-sm font-medium text-foreground">הניתוח הראשון שלך מוכן!</p>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="text-body font-semibold text-foreground">הניתוח הראשון שלך מוכן!</p>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-400">
                 עברו על הכרטיסים למטה כדי לראות את פרופיל הלקוח, כרטיס הציון שלך, והצעדים
                 הבאים המומלצים.
               </p>
