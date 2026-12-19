@@ -6,10 +6,15 @@ import { Logo } from "./logo";
  * the accessibility statement (WCAG 2.1 AA / תקן 5568 requires it be
  * reachable from every page, not just the marketing landing) are always one
  * click away, regardless of route.
+ *
+ * The `site-footer` class is a spacing hook, not a style: see the reserve
+ * rule in globals.css, which keeps the page's last line clear of the floating
+ * accessibility button. It is a class, not the bare <footer> element, so that
+ * a footer inside a card or a dialog never picks up that reserve.
  */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
+    <footer className="site-footer border-t border-border">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-4 py-8 text-sm text-zinc-500 sm:flex-row sm:justify-between">
         <Logo />
         <nav aria-label="קישורים משפטיים ונגישות" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">

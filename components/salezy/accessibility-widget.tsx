@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { Accessibility, Contrast, CirclePause, Minus, Plus, RotateCcw } from "lucide-react";
 import Link from "next/link";
+import { ICON_STROKE_WIDTH } from "./icons";
 
 const FONT_SCALE_KEY = "a11y-font-scale";
 const HIGH_CONTRAST_KEY = "a11y-high-contrast";
@@ -102,7 +103,7 @@ export function AccessibilityWidget() {
         type="button"
         aria-label="פתיחת סרגל נגישות"
         disabled
-        className="a11y-fab fixed bottom-6 end-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900 text-zinc-500"
+        className="a11y-fab fixed bottom-6 end-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-border-interactive bg-elevated text-zinc-400 shadow-overlay-md"
       >
         <Accessibility className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
       </button>
@@ -113,20 +114,20 @@ export function AccessibilityWidget() {
     <Popover.Root>
       <Popover.Trigger
         aria-label="פתיחת סרגל נגישות"
-        className="a11y-fab fixed bottom-6 end-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-zinc-700 bg-accent-blue-deep text-primary-foreground shadow-lg outline-none transition-colors hover:bg-accent-blue-deep/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="a11y-fab fixed bottom-6 end-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-border-interactive bg-elevated text-zinc-400 shadow-overlay-md outline-none transition-colors hover:bg-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <Accessibility className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+        <Accessibility className="h-5 w-5" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="top" align="end" sideOffset={12} className="z-40">
-          <Popover.Popup className="w-72 rounded-xl border border-zinc-800 bg-zinc-900 p-5 shadow-xl">
+          <Popover.Popup className="w-72 rounded-xl border border-zinc-800 bg-zinc-900 p-6 shadow-overlay-lg">
             <Popover.Title className="text-sm font-semibold text-foreground">
               סרגל נגישות
             </Popover.Title>
 
             <div className="mt-4 space-y-4">
               <div>
-                <span className="block text-xs text-zinc-500">גודל טקסט</span>
+                <span className="block text-caption text-zinc-500">גודל טקסט</span>
                 <div className="mt-1.5 flex items-center gap-2">
                   <button
                     type="button"
@@ -135,7 +136,7 @@ export function AccessibilityWidget() {
                     aria-label="הקטן טקסט"
                     className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 text-zinc-300 outline-none transition-colors hover:border-zinc-600 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-40"
                   >
-                    <Minus className="h-4 w-4" aria-hidden="true" />
+                    <Minus className="h-4 w-4" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
                   </button>
                   <span dir="ltr" className="w-12 text-center font-mono text-sm tabular-nums text-foreground">
                     {Math.round(scale * 100)}%
@@ -147,7 +148,7 @@ export function AccessibilityWidget() {
                     aria-label="הגדל טקסט"
                     className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 text-zinc-300 outline-none transition-colors hover:border-zinc-600 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-40"
                   >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
+                    <Plus className="h-4 w-4" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -162,7 +163,7 @@ export function AccessibilityWidget() {
                     : "border-zinc-700 text-zinc-300 hover:border-zinc-600 hover:text-foreground"
                 }`}
               >
-                <Contrast className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Contrast className="h-4 w-4 shrink-0" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
                 ניגודיות גבוהה
               </button>
 
@@ -176,7 +177,7 @@ export function AccessibilityWidget() {
                     : "border-zinc-700 text-zinc-300 hover:border-zinc-600 hover:text-foreground"
                 }`}
               >
-                <CirclePause className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <CirclePause className="h-4 w-4 shrink-0" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
                 עצירת אנימציות
               </button>
 
@@ -185,13 +186,13 @@ export function AccessibilityWidget() {
                 onClick={reset}
                 className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-400 outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <RotateCcw className="h-4 w-4 shrink-0" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
                 איפוס
               </button>
 
               <Link
                 href="/accessibility"
-                className="block text-center text-xs text-primary underline underline-offset-2"
+                className="block text-center text-caption text-primary underline underline-offset-2"
               >
                 הצהרת נגישות
               </Link>
