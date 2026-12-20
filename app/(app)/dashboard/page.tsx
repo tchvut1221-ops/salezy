@@ -57,12 +57,12 @@ export default async function DashboardPage() {
   // D6 onboarding checklist — 5 real, already-computed signals (no extra
   // queries beyond the one practice-session existence check above).
   const checklistSteps: ChecklistStep[] = [
-    { label: "החשבון שלך נוצר", done: true },
+    { label: "החשבון שלכם נוצר", done: true },
     { label: "העלאת שיחה ראשונה", done: analyses.length > 0, href: "/upload" },
     { label: "ניתוח ראשון הושלם", done: hasCompletedAnalysis },
     { label: "תרגול ראשון עם ה-AI", done: practiced },
     {
-      label: `${MIN_CALLS_FOR_PATTERN}+ שיחות מדורגות (פותח את עמוד הדפוסים)`,
+      label: <><span dir="ltr">{MIN_CALLS_FOR_PATTERN}+</span> שיחות מדורגות (פותח את עמוד הדפוסים)</>,
       done: scorePoints.length >= MIN_CALLS_FOR_PATTERN,
       href: "/patterns",
     },
@@ -119,13 +119,13 @@ export default async function DashboardPage() {
       )}
 
       <section className="mt-8">
-        <h2 className="text-h3 font-semibold text-foreground">השיחות שלך</h2>
+        <h2 className="text-h3 font-semibold text-foreground">השיחות שלכם</h2>
 
         {analyses.length === 0 ? (
           <EmptyState
             className="mt-4"
-            title="עדיין אין לך ניתוחים — הניתוח הראשון שלך מחכה לקובץ"
-            description="העלה הקלטה של שיחת מכירה ותקבל ניתוח אישיות הלקוח, ציון ביצועים מפורט וצעדים הבאים מומלצים — הכל אוטומטית, בתוך דקות."
+            title="עדיין אין לכם ניתוחים, הניתוח הראשון שלכם מחכה לקובץ"
+            description="העלו הקלטה של שיחת מכירה ותקבלו ניתוח אישיות הלקוח, ציון ביצועים מפורט וצעדים הבאים מומלצים. הכל אוטומטית, בתוך דקות."
             action={
               <Link href="/upload" className={buttonVariants()}>
                 העלאת השיחה הראשונה

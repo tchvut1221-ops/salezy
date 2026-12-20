@@ -28,7 +28,7 @@ export default function NotFound() {
             הדף לא נמצא
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-            הקישור שגוי, או שהניתוח שחיפשת לא קיים או אינו שייך לחשבון שלך.
+            הקישור שגוי, או שהניתוח שחיפשתם לא קיים או אינו שייך לחשבון שלכם.
           </p>
           <Link href="/dashboard" className={`mt-6 ${buttonVariants()}`}>
             חזרה לדשבורד

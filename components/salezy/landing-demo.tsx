@@ -48,7 +48,7 @@ export function LandingDemo() {
           </div>
         </Panel>
 
-        <Panel eyebrow="ניתוח ביצועים" title="כרטיס ציון — איש המכירות">
+        <Panel eyebrow="ניתוח ביצועים" title="כרטיס ציון: איש המכירות">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
             {DEMO_CATEGORIES.map((c) => {
               const sc = scorecardScoreColor(c.score);

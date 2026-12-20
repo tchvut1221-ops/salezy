@@ -124,7 +124,7 @@ export function AnalysisSection({
             aria-disabled
             title="אין מספיק נתונים בניתוח הזה כדי לתרגל את הקטע הזה"
             onClick={(e) => e.preventDefault()}
-            className="cursor-not-allowed opacity-50 hover:border-zinc-700 hover:text-zinc-300"
+            className="cursor-not-allowed opacity-50 hover:bg-transparent hover:text-zinc-300"
           >
             תרגל עכשיו
           </Button>

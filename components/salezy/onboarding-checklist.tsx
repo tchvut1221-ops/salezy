@@ -1,10 +1,13 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Check, Circle } from "lucide-react";
 import { Panel } from "./ui";
 import { ICON_STROKE_WIDTH } from "./icons";
 
 export interface ChecklistStep {
-  label: string;
+  /** A node, not a string, so a numeric expression such as "3+" can sit in
+   *  its own dir="ltr" span and keep its order inside the Hebrew line. */
+  label: ReactNode;
   done: boolean;
   /** Where to send the user to complete this step, when it isn't done yet. */
   href?: string;

@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   const ip = getClientIp(req);
   if (!(await checkRateLimit("send", { ip, email }))) {
     return NextResponse.json(
-      { error: "יותר מדי בקשות. נסה שוב בעוד דקה." },
+      { error: "יותר מדי בקשות. נסו שוב בעוד דקה." },
       { status: 429 }
     );
   }
@@ -40,14 +40,14 @@ export async function POST(req: Request) {
   });
   if (insertError) {
     console.error("[send-otp] Supabase insert error:", insertError);
-    return NextResponse.json({ error: "שליחת הקוד נכשלה. נסה שוב." }, { status: 500 });
+    return NextResponse.json({ error: "שליחת הקוד נכשלה. נסו שוב." }, { status: 500 });
   }
 
   try {
     await sendOtpEmail(email, code);
   } catch (err) {
     console.error("[send-otp] Resend send error:", err instanceof Error ? err.message : err);
-    return NextResponse.json({ error: "שליחת הקוד נכשלה. נסה שוב." }, { status: 500 });
+    return NextResponse.json({ error: "שליחת הקוד נכשלה. נסו שוב." }, { status: 500 });
   }
 
   return NextResponse.json({ success: true });

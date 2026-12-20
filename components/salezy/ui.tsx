@@ -154,7 +154,7 @@ export const buttonVariants = cva(
         primary:
           "bg-accent-blue-deep text-primary-foreground hover:bg-accent-blue-deep/90",
         secondary:
-          "border border-zinc-700 text-zinc-300 hover:border-zinc-600 hover:text-foreground",
+          "border border-border-interactive text-zinc-300 hover:bg-hover hover:text-foreground",
         ghost: "text-zinc-400 hover:text-foreground",
         danger:
           "border border-score-low/30 text-score-low hover:bg-score-low/10",

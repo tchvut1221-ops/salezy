@@ -121,7 +121,7 @@ export function AccessibilityWidget() {
       <Popover.Portal>
         <Popover.Positioner side="top" align="end" sideOffset={12} className="z-40">
           <Popover.Popup className="w-72 rounded-xl border border-zinc-800 bg-zinc-900 p-6 shadow-overlay-lg">
-            <Popover.Title className="text-sm font-semibold text-foreground">
+            <Popover.Title className="text-h3 font-semibold text-foreground">
               סרגל נגישות
             </Popover.Title>
 
@@ -134,7 +134,7 @@ export function AccessibilityWidget() {
                     onClick={() => updateScale(scale - SCALE_STEP)}
                     disabled={scale <= MIN_SCALE}
                     aria-label="הקטן טקסט"
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 text-zinc-300 outline-none transition-colors hover:border-zinc-600 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-40"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-interactive text-zinc-300 outline-none transition-colors hover:bg-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-40"
                   >
                     <Minus className="h-4 w-4" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
                   </button>
@@ -146,7 +146,7 @@ export function AccessibilityWidget() {
                     onClick={() => updateScale(scale + SCALE_STEP)}
                     disabled={scale >= MAX_SCALE}
                     aria-label="הגדל טקסט"
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 text-zinc-300 outline-none transition-colors hover:border-zinc-600 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-40"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-interactive text-zinc-300 outline-none transition-colors hover:bg-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-40"
                   >
                     <Plus className="h-4 w-4" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
                   </button>
@@ -160,7 +160,7 @@ export function AccessibilityWidget() {
                 className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-sm outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   highContrast
                     ? "border-primary/40 bg-primary/10 text-primary"
-                    : "border-zinc-700 text-zinc-300 hover:border-zinc-600 hover:text-foreground"
+                    : "border-border-interactive text-zinc-300 hover:bg-hover hover:text-foreground"
                 }`}
               >
                 <Contrast className="h-4 w-4 shrink-0" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
@@ -174,7 +174,7 @@ export function AccessibilityWidget() {
                 className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-sm outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   reduceMotion
                     ? "border-primary/40 bg-primary/10 text-primary"
-                    : "border-zinc-700 text-zinc-300 hover:border-zinc-600 hover:text-foreground"
+                    : "border-border-interactive text-zinc-300 hover:bg-hover hover:text-foreground"
                 }`}
               >
                 <CirclePause className="h-4 w-4 shrink-0" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />

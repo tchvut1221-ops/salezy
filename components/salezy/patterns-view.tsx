@@ -36,7 +36,8 @@ import {
 import type { PatternsData } from "@/lib/patterns";
 
 const CONSISTENCY_LABEL: Record<string, string> = {
-  stable: "אתה עקבי. עקביות היא סמן היכר של מצטיינים (Gong Labs)",
+  // No-break space: "(Gong Labs)" never wraps, so its brackets stay together in the RTL line.
+  stable: "אתה עקבי. עקביות היא סמן היכר של מצטיינים (Gong\u00A0Labs)",
   somewhat_variable: "יחס הדיבור שלך משתנה במידה בין שיחות",
   highly_variable: "יחס הדיבור שלך משתנה מאוד בין שיחות. נסה לשמור על עקביות",
 };

@@ -31,7 +31,7 @@ export default function LoginPage() {
 
     if (!res.ok) {
       setStatus("error");
-      setMessage(data.error ?? "שליחת הקוד נכשלה. בדוק את כתובת המייל ונסה שוב.");
+      setMessage(data.error ?? "שליחת הקוד נכשלה. בדקו את כתובת המייל ונסו שוב.");
     } else {
       setStatus("idle");
       setStep("otp");
@@ -52,7 +52,7 @@ export default function LoginPage() {
 
     if (!res.ok) {
       setStatus("error");
-      setMessage(data.error ?? "הקוד שגוי או שפג תוקפו. נסה שוב.");
+      setMessage(data.error ?? "הקוד שגוי או שפג תוקפו. נסו שוב.");
     } else {
       router.push("/dashboard");
     }

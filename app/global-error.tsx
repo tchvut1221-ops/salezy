@@ -78,7 +78,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            נסה שוב
+            נסו שוב
           </button>
         </div>
       </body>

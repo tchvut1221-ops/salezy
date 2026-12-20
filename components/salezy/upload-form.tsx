@@ -191,7 +191,7 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
         className={`mt-8 rounded-xl border border-dashed p-8 text-center transition-colors ${
           isDragging
             ? "border-primary bg-primary/5"
-            : "border-zinc-700 bg-zinc-900"
+            : "border-border-interactive bg-zinc-900"
         }`}
       >
         <UploadCloud
@@ -208,7 +208,7 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
           accept=".mp3,.wav,.m4a,.mp4,.mov,.ogg,.aac,.webm,.flac,audio/*,video/mp4,video/quicktime"
           onChange={onPick}
           disabled={busy}
-          className="mx-auto mt-2 block text-sm text-zinc-300 file:me-4 file:rounded-lg file:border file:border-zinc-700 file:bg-transparent file:px-4 file:py-2 file:font-medium file:text-zinc-300 file:transition-colors hover:file:border-zinc-600 hover:file:text-foreground"
+          className="mx-auto mt-2 block text-sm text-zinc-300 file:me-4 file:rounded-lg file:border file:border-border-interactive file:bg-transparent file:px-4 file:py-2 file:font-medium file:text-zinc-300 file:transition-colors hover:file:bg-hover hover:file:text-foreground"
         />
         {file && (
           <p className="mt-4 text-sm leading-relaxed text-zinc-300">

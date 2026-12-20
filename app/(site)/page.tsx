@@ -86,7 +86,7 @@ export default async function Home() {
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-lg text-zinc-400 lg:mx-0">
               העלה הקלטת שיחת מכירה וקבל תמלול מלא, ניתוח פסיכולוגי של הלקוח
-              וכרטיס ציון מפורט לאיש המכירות — בדקות, לא בשעות.
+              וכרטיס ציון מפורט לאיש המכירות. בדקות, לא בשעות.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
               <Link
