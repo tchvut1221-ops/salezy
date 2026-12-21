@@ -44,7 +44,15 @@ export default function GlobalError({
             padding: "2rem",
           }}
         >
-          <h1 style={{ fontSize: "1.25rem", fontWeight: 700, margin: 0 }}>
+          {/* The page-title step, inlined: --text-h2 with font-semibold. */}
+          <h1
+            style={{
+              fontSize: "clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem)",
+              fontWeight: 600,
+              lineHeight: 1.25,
+              margin: 0,
+            }}
+          >
             משהו השתבש
           </h1>
           <p
@@ -70,7 +78,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            נסה שוב
+            נסו שוב
           </button>
         </div>
       </body>

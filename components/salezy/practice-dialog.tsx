@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Flame } from "lucide-react";
 import { Button, Input, scorecardScoreColor } from "./ui";
-import { HighlightRow } from "./analysis-sections";
+import { Verdict } from "./insight";
 import { ICON_STROKE_WIDTH } from "./icons";
 import {
   startPracticeSession,
@@ -105,11 +105,11 @@ export function PracticeDialog({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/60" />
-        <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 flex max-h-[80vh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+        <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 flex max-h-[80vh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-zinc-800 bg-zinc-900 p-6 shadow-overlay-lg">
           {state.phase === "starting" && (
             <>
               <Dialog.Title className="sr-only">תרגול</Dialog.Title>
-              <p role="status" aria-live="polite" className="text-sm text-zinc-400">
+              <p role="status" aria-live="polite" className="text-sm leading-relaxed text-zinc-400">
                 מתחילים תרגול...
               </p>
             </>
@@ -118,7 +118,7 @@ export function PracticeDialog({
           {state.phase === "error" && (
             <>
               <Dialog.Title className="sr-only">שגיאה בתרגול</Dialog.Title>
-              <p role="alert" className="text-sm text-score-low">{state.message}</p>
+              <p role="alert" className="text-sm leading-relaxed text-score-low">{state.message}</p>
               <Button variant="secondary" onClick={() => onOpenChange(false)} className="mt-4">
                 סגור
               </Button>
@@ -127,7 +127,7 @@ export function PracticeDialog({
 
           {state.phase === "chat" && (
             <>
-              <Dialog.Title className="text-lg font-semibold text-foreground">
+              <Dialog.Title className="text-h3 font-semibold text-foreground">
                 תרגול: {focusText}
               </Dialog.Title>
 
@@ -150,7 +150,7 @@ export function PracticeDialog({
                   </div>
                 ))}
                 {state.isWaitingForReply && (
-                  <p className="text-xs text-zinc-500">הלקוח מקליד...</p>
+                  <p className="text-caption text-zinc-500">הלקוח מקליד...</p>
                 )}
               </div>
 
@@ -193,7 +193,7 @@ export function PracticeDialog({
 
           {state.phase === "feedback" && (
             <>
-              <Dialog.Title className="text-lg font-semibold text-foreground">
+              <Dialog.Title className="text-h3 font-semibold text-foreground">
                 משוב על התרגול
               </Dialog.Title>
 
@@ -211,18 +211,18 @@ export function PracticeDialog({
               )}
 
               <div className="mt-4 space-y-3">
-                <HighlightRow tone="positive" label="מה עבד" text={state.feedback.whatWorked} />
-                <HighlightRow
-                  tone="negative"
-                  label="מה לשפר"
-                  text={state.feedback.whatToImprove}
-                />
+                <Verdict tone="positive" label="מה עבד" className="text-pretty">
+                  {state.feedback.whatWorked}
+                </Verdict>
+                <Verdict tone="negative" label="מה לשפר" className="text-pretty">
+                  {state.feedback.whatToImprove}
+                </Verdict>
               </div>
 
               {/* D5 "gentle gamification" — a count, not a badge/mascot (DESIGN.md:
                   no mascots). Ordinal phrasing ("תרגול מס' N") sidesteps Hebrew
                   singular/plural agreement for the attempt count entirely. */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-zinc-800 pt-4 text-xs text-zinc-500">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-zinc-800 pt-4 text-caption text-zinc-500">
                 {state.streakDays > 0 && (
                   <span className="flex items-center gap-1.5">
                     <Flame className="h-4 w-4 text-insight" strokeWidth={ICON_STROKE_WIDTH} aria-hidden="true" />
@@ -299,10 +299,10 @@ function PracticeHistory({
 
   return (
     <div className="mt-4 max-h-40 space-y-2 overflow-y-auto border-t border-zinc-800 pt-4">
-      <p className="text-xs font-medium text-zinc-400">תרגולים קודמים בנושא זה</p>
+      <p className="text-caption font-medium text-zinc-400">תרגולים קודמים בנושא זה</p>
       <ul className="space-y-2">
         {history.map((session) => (
-          <li key={session.id} className="rounded-lg bg-zinc-950/40 p-2.5 text-xs">
+          <li key={session.id} className="rounded-lg bg-elevated p-4 text-caption">
             <p dir="ltr" className="font-mono tabular-nums text-zinc-500">
               {new Date(session.createdAt).toLocaleDateString("he-IL")}
             </p>

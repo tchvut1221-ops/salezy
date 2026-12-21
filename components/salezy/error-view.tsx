@@ -35,13 +35,13 @@ export function ErrorView({
       className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 py-16 text-center outline-none"
     >
       <Card className="w-full p-8">
-        <h1 className="text-xl font-bold text-foreground">משהו השתבש</h1>
+        <h1 className="text-h2 font-semibold text-foreground">משהו השתבש</h1>
         <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-          נתקלנו בתקלה בלתי צפויה. אפשר לנסות שוב — ואם זה חוזר, חזרו לדשבורד
+          נתקלנו בתקלה בלתי צפויה. אפשר לנסות שוב, ואם זה חוזר, חזרו לדשבורד
           ונסו שוב בעוד רגע.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <Button onClick={reset}>נסה שוב</Button>
+          <Button onClick={reset}>נסו שוב</Button>
           <Link href="/dashboard" className={buttonVariants({ variant: "secondary" })}>
             חזרה לדשבורד
           </Link>

@@ -105,9 +105,9 @@
 
   /*
     Overlay-only shadow scale, deliberately NOT named --shadow-sm/md/lg —
-    those are Tailwind's own built-in shadow tokens (already consumed by
-    shadow-lg/shadow-xl in accessibility-widget.tsx), so redeclaring them
-    here would silently change what those existing classes render. DESIGN.md
+    those are Tailwind's own built-in shadow tokens (used by any
+    shadow-lg/shadow-xl class in the app), so redeclaring them
+    here would silently change what those classes render. DESIGN.md
     is explicit that cards use background-step elevation, not shadows — this
     scale is only for genuinely floating surfaces added going forward
     (popovers/modals/toasts), via shadow-overlay-sm/md/lg.
@@ -404,6 +404,33 @@
 @media (max-width: 47.999rem) {
   html.has-bottom-nav .a11y-fab {
     bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+/*
+  Wherever the footer's last line can reach the button, the footer also
+  reserves room for it at the end of the page, so that line always scrolls
+  clear of the button instead of passing under it. Both numbers are measured.
+  2.5rem: the most any page needed, the public pages at 390 (the app pages
+  there, where the rule above lifts the button over the tab bar, needed
+  1.75rem; at 768 and wider no page needed more than 2.4rem). 88rem: the
+  footer caps its row at max-w-5xl, so "©" at its far end moves away from the
+  button only as the window widens. On the public pages it clears the button
+  from 71rem (1136px); on the app pages, where the 15rem sidebar is always
+  expanded at first paint, from 86rem (1376px), or about 1393px with a 17px
+  classic scrollbar. 88rem (1408px) is the next whole rem past that, and
+  1440 is outside it. The reserve is on SiteFooter's <footer>, the last
+  element of every page, not on <body>: on the app pages it then sits inside
+  the row that holds the sticky sidebar, so the sidebar stays pinned to the
+  top and bottom of the screen at the end of the scroll. On <body> it fell
+  outside that row and pushed the sidebar up 2.5rem. It selects that
+  footer's `site-footer` class, not the bare <footer> element, so that a
+  footer inside a card or a dialog never inherits the reserve. Plain CSS, so
+  it is in the first paint and nothing moves after hydration.
+*/
+@media (max-width: 87.999rem) {
+  .site-footer {
+    padding-bottom: 2.5rem;
   }
 }
 

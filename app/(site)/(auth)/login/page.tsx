@@ -31,7 +31,7 @@ export default function LoginPage() {
 
     if (!res.ok) {
       setStatus("error");
-      setMessage(data.error ?? "שליחת הקוד נכשלה. בדוק את כתובת המייל ונסה שוב.");
+      setMessage(data.error ?? "שליחת הקוד נכשלה. בדקו את כתובת המייל ונסו שוב.");
     } else {
       setStatus("idle");
       setStep("otp");
@@ -52,7 +52,7 @@ export default function LoginPage() {
 
     if (!res.ok) {
       setStatus("error");
-      setMessage(data.error ?? "הקוד שגוי או שפג תוקפו. נסה שוב.");
+      setMessage(data.error ?? "הקוד שגוי או שפג תוקפו. נסו שוב.");
     } else {
       router.push("/dashboard");
     }
@@ -72,10 +72,10 @@ export default function LoginPage() {
       className="flex flex-1 items-center justify-center px-4 py-16 outline-none"
     >
       <Card className="w-full max-w-sm p-8">
-        <h1 className="text-2xl font-bold text-foreground">התחברות</h1>
-        <p className="mt-1 text-sm text-zinc-400">
+        <h1 className="text-h2 font-semibold text-foreground">התחברות</h1>
+        <p className="mt-1 text-sm leading-relaxed text-zinc-400">
           {step === "email"
-            ? "התחברות עם קוד חד-פעמי — בלי סיסמאות."
+            ? "יישלח לכם קוד חד-פעמי למייל. אין צורך בסיסמה."
             : `שלחנו קוד אימות ל-${email}.`}
         </p>
 
@@ -96,7 +96,7 @@ export default function LoginPage() {
               placeholder="you@example.com"
               className="font-mono"
             />
-            <label htmlFor="consent" className="flex items-start gap-2 text-xs leading-relaxed text-zinc-400">
+            <label htmlFor="consent" className="flex items-start gap-2 text-caption text-zinc-400">
               <input
                 id="consent"
                 type="checkbox"
@@ -122,7 +122,7 @@ export default function LoginPage() {
               {status === "sending" ? "שולח קוד אימות..." : ""}
             </p>
             {status === "error" && (
-              <p role="alert" className="text-sm text-score-low">{message}</p>
+              <p role="alert" className="text-sm leading-relaxed text-score-low">{message}</p>
             )}
           </form>
         ) : (
@@ -155,7 +155,7 @@ export default function LoginPage() {
               {status === "sending" ? "מאמת קוד..." : ""}
             </p>
             {status === "error" && (
-              <p role="alert" className="text-sm text-score-low">{message}</p>
+              <p role="alert" className="text-sm leading-relaxed text-score-low">{message}</p>
             )}
             <Button variant="ghost" onClick={handleChangeEmail} className="w-full">
               שינוי כתובת מייל

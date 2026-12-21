@@ -21,14 +21,14 @@ export default function NotFound() {
         className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 py-16 text-center outline-none"
       >
         <Card className="w-full p-8">
-          <p className="font-mono text-5xl font-bold tabular-nums text-zinc-600">
+          <p className="font-mono text-5xl font-bold tabular-nums text-zinc-500">
             404
           </p>
-          <h1 className="mt-4 text-xl font-bold text-foreground">
+          <h1 className="mt-4 text-h2 font-semibold text-foreground">
             הדף לא נמצא
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-            הקישור שגוי, או שהניתוח שחיפשת לא קיים או אינו שייך לחשבון שלך.
+            הקישור שגוי, או שהניתוח שחיפשתם לא קיים או אינו שייך לחשבון שלכם.
           </p>
           <Link href="/dashboard" className={`mt-6 ${buttonVariants()}`}>
             חזרה לדשבורד

@@ -19,6 +19,7 @@ import {
   ResumeAnalysisButton,
 } from "./analysis-actions";
 import { Button, Alert } from "./ui";
+import { PageHeader } from "./page-header";
 
 const STEPS: { key: AnalysisStatus; label: string }[] = [
   { key: "uploaded", label: "הועלה" },
@@ -144,16 +145,27 @@ export function AnalysisView({
 
   return (
     <div>
-      {/* כפתורי פעולה — מחוץ ל-#analysis-content ומוסתרים בהדפסה. מחיקה זמינה
-          תמיד; PDF רק כשהניתוח מוכן. */}
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <DeleteAnalysisButton analysisId={initial.id} />
-        {isReady && (
-          <Button onClick={onExportPdf} disabled={exportingPdf}>
-            {exportingPdf ? "מכין PDF..." : "הורד PDF"}
-          </Button>
-        )}
-      </div>
+      {/* כפתורי פעולה — בפס הכותרת של הדף, מחוץ ל-#analysis-content ומוסתרים
+          בהדפסה. מחיקה זמינה תמיד; PDF רק כשהניתוח מוכן.
+          The report's own h1 (the file name, inside #analysis-content) stays the
+          page heading and the PDF's title, so the band carries a plain label. */}
+      <PageHeader
+        title="ניתוח שיחה"
+        titleAs="p"
+        back={{ href: "/dashboard", label: "חזרה לדשבורד" }}
+        actions={
+          <>
+            <DeleteAnalysisButton analysisId={initial.id} />
+            {isReady && (
+              <Button onClick={onExportPdf} disabled={exportingPdf}>
+                {exportingPdf ? "מכין PDF..." : "הורד PDF"}
+              </Button>
+            )}
+          </>
+        }
+      />
+
+      <div className="max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
 
       {/* D6 first-analysis celebration — outside #analysis-content on
           purpose, same as the action row above: it's a one-time UI moment,
@@ -167,8 +179,8 @@ export function AnalysisView({
               aria-hidden="true"
             />
             <div className="flex-1">
-              <p className="text-sm font-medium text-foreground">הניתוח הראשון שלך מוכן!</p>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="text-body font-semibold text-foreground">הניתוח הראשון שלך מוכן!</p>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-400">
                 עברו על הכרטיסים למטה כדי לראות את פרופיל הלקוח, כרטיס הציון שלך, והצעדים
                 הבאים המומלצים.
               </p>
@@ -186,26 +198,31 @@ export function AnalysisView({
       )}
 
       <div id="analysis-content">
-        <h1 className="text-2xl font-bold text-foreground">{analysis.file_name}</h1>
-        {audioDeleted && isReady && (
-          <p className="mt-1 text-xs text-zinc-500">
-            ההקלטה המקורית נמחקה בהתאם למדיניות השמירה ({AUDIO_RETENTION_DAYS}{" "}
-            יום) — התמלול והניתוח נשמרים.
-          </p>
+        {/* The report's h1 (the file name). Once the result is shown,
+            AnalysisSections renders it instead, on one row with the
+            sections-opened counter, together with the retention notice that
+            only applies to a finished analysis. */}
+        {!isReady && (
+          <h1 className="break-words text-h3 font-semibold text-foreground">
+            {analysis.file_name}
+          </h1>
         )}
 
         {analysis.status === "failed" ||
         analysis.status === "no_speech_detected" ||
         isCancelled ? (
+          // Same steps as the rest of the screen (Unit 3b): the title at the
+          // nested-title step (16/600, one below the 18px file name above it),
+          // the explanation as a 14px row, the retention line as a 13px caption.
           <Alert className="mt-6">
-            <p className="text-sm font-medium text-score-low">
+            <p className="text-body font-semibold text-score-low">
               {isCancelled
                 ? "הניתוח בוטל"
                 : analysis.status === "no_speech_detected"
                   ? "לא זוהה דיבור"
                   : "הניתוח נכשל"}
             </p>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-sm leading-relaxed text-zinc-400">
               {isCancelled
                 ? "עצרת את הניתוח הזה לפני שהסתיים."
                 : analysis.status === "no_speech_detected"
@@ -213,7 +230,7 @@ export function AnalysisView({
                   : "נתקלנו בתקלה בעיבוד ההקלטה. אפשר לנסות שוב — הקובץ שכבר העליתם נשמר."}
             </p>
             {!canReprocess ? (
-              <p className="mt-4 text-xs text-zinc-500">
+              <p className="mt-4 text-caption text-zinc-500">
                 ההקלטה נמחקה מהשרתים בהתאם למדיניות השמירה (
                 {AUDIO_RETENTION_DAYS} יום), ולכן לא ניתן להריץ את הניתוח
                 מחדש.
@@ -229,7 +246,19 @@ export function AnalysisView({
             )}
           </Alert>
         ) : isReady && analysis.result ? (
-          <AnalysisSections analysisId={initial.id} result={analysis.result} />
+          <AnalysisSections
+            analysisId={initial.id}
+            result={analysis.result}
+            title={analysis.file_name}
+            note={
+              audioDeleted ? (
+                <p className="mt-1 text-caption text-zinc-500">
+                  ההקלטה המקורית נמחקה בהתאם למדיניות השמירה ({AUDIO_RETENTION_DAYS}{" "}
+                  יום) — התמלול והניתוח נשמרים.
+                </p>
+              ) : undefined
+            }
+          />
         ) : (
           <Progress status={analysis.status} analysisId={initial.id} />
         )}
@@ -271,6 +300,7 @@ export function AnalysisView({
           <TranscriptView transcript={analysis.transcript} result={analysis.result} />
         </div>
       )}
+      </div>
     </div>
   );
 }
@@ -295,7 +325,7 @@ function Progress({
                 }`}
               />
               <span
-                className={`mt-2 text-xs ${
+                className={`mt-2 text-caption font-medium ${
                   i <= current ? "text-primary" : "text-zinc-500"
                 }`}
               >
@@ -305,13 +335,12 @@ function Progress({
           ))}
         </div>
         <LoadingMessages status={status} />
-        <p className="mt-2 text-center text-xs text-zinc-600">
+        <p className="mt-2 text-center text-caption text-zinc-500">
           אפשר להישאר בדף, הוא יתעדכן אוטומטית.
         </p>
       </div>
       <div className="mt-4 flex justify-center gap-3">
         <StopAnalysisButton analysisId={analysisId} />
-        <DeleteAnalysisButton analysisId={analysisId} />
       </div>
       <ResultSkeleton />
     </div>

@@ -8,6 +8,7 @@ import { UploadCloud } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { isAllowedAudio, MAX_FILE_BYTES } from "@/lib/constants";
 import { Button, Meter } from "@/components/salezy/ui";
+import { PageHeader } from "@/components/salezy/page-header";
 import { AUDIO_RETENTION_DAYS } from "@/lib/retention-policy";
 import { startAnalysis } from "@/app/(app)/upload/actions";
 
@@ -165,19 +166,21 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="mx-auto max-w-xl px-4 py-12 outline-none">
-      <h1 className="text-2xl font-bold text-foreground">העלאת שיחת מכירה</h1>
-      <p className="mt-1 text-sm text-zinc-400">
-        העלה הקלטה (mp3 / wav / m4a / mp4 / mov / ogg / aac / webm / flac, עד{" "}
+    <main id="main-content" tabIndex={-1} className="w-full outline-none">
+      <PageHeader title="העלאת שיחת מכירה" />
+
+      <div className="max-w-xl px-4 py-6 sm:px-6 sm:py-8">
+      <p className="text-sm leading-relaxed text-zinc-400">
+        העלו הקלטה (mp3 / wav / m4a / mp4 / mov / ogg / aac / webm / flac, עד{" "}
         {Math.round(MAX_FILE_BYTES / 1024 / 1024)}MB) ונתחיל לנתח אותה.
       </p>
-      <p className="mt-2 text-xs text-zinc-500">
+      <p className="mt-2 text-caption text-pretty text-zinc-500">
         קובץ ההקלטה נמחק מהשרתים אוטומטית {AUDIO_RETENTION_DAYS} יום לאחר
         ההעלאה. התמלול והניתוח נשמרים עד שתמחקו אותם.
       </p>
       {hasNoAnalyses && (
-        <p className="mt-4 rounded-lg border border-primary/25 bg-primary/5 px-4 py-2.5 text-sm text-zinc-300">
-          זו ההעלאה הראשונה שלך — עוד רגע יהיה לך ניתוח מלא של השיחה.
+        <p className="mt-4 text-sm leading-relaxed text-pretty text-zinc-300">
+          זו ההעלאה הראשונה שלכם. עוד רגע יהיה לכם ניתוח מלא של השיחה.
         </p>
       )}
 
@@ -188,14 +191,14 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
         className={`mt-8 rounded-xl border border-dashed p-8 text-center transition-colors ${
           isDragging
             ? "border-primary bg-primary/5"
-            : "border-zinc-700 bg-zinc-900"
+            : "border-border-interactive bg-zinc-900"
         }`}
       >
         <UploadCloud
           className={`mx-auto h-8 w-8 ${isDragging ? "text-primary" : "text-zinc-500"}`}
           strokeWidth={1.5}
         />
-        <p className="mt-2 text-sm text-zinc-400">גררו קובץ לכאן, או</p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">גררו קובץ לכאן, או</p>
         <label htmlFor="file" className="sr-only">
           בחירת קובץ הקלטה
         </label>
@@ -205,10 +208,10 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
           accept=".mp3,.wav,.m4a,.mp4,.mov,.ogg,.aac,.webm,.flac,audio/*,video/mp4,video/quicktime"
           onChange={onPick}
           disabled={busy}
-          className="mx-auto mt-2 block text-sm text-zinc-300 file:me-4 file:rounded-lg file:border-0 file:bg-accent-blue-deep file:px-4 file:py-2 file:text-primary-foreground file:transition-colors hover:file:bg-accent-blue-deep/90"
+          className="mx-auto mt-2 block text-sm text-zinc-300 file:me-4 file:rounded-lg file:border file:border-border-interactive file:bg-transparent file:px-4 file:py-2 file:font-medium file:text-zinc-300 file:transition-colors hover:file:bg-hover hover:file:text-foreground"
         />
         {file && (
-          <p className="mt-4 text-sm text-zinc-300">
+          <p className="mt-4 text-sm leading-relaxed text-zinc-300">
             נבחר: <span className="font-medium">{file.name}</span>{" "}
             <span dir="ltr" className="font-mono text-zinc-400">
               ({(file.size / 1024 / 1024).toFixed(1)}MB)
@@ -224,7 +227,7 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
             ariaLabel="התקדמות העלאה"
             fillClassName="h-full rounded-full bg-primary transition-all duration-300"
           />
-          <p className="mt-2 text-center text-sm text-zinc-400">
+          <p className="mt-2 text-center text-sm leading-relaxed text-zinc-400">
             {progress < 100 ? (
               <>
                 מעלה...{" "}
@@ -240,7 +243,7 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
       )}
 
       {error && (
-        <p role="alert" className="mt-4 text-sm text-score-low">
+        <p role="alert" className="mt-4 text-sm leading-relaxed text-score-low">
           {error}
         </p>
       )}
@@ -251,8 +254,9 @@ export function UploadForm({ hasNoAnalyses }: { hasNoAnalyses: boolean }) {
         size="lg"
         className="mt-6 w-full"
       >
-        {busy ? "מעלה ומתחיל ניתוח..." : "העלה ונתח"}
+        {busy ? "מעלה ומתחיל ניתוח..." : "העלו ונתחו"}
       </Button>
+      </div>
     </main>
   );
 }

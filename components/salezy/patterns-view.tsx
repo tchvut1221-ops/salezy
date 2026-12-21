@@ -1,31 +1,45 @@
 "use client";
 
 import {
+  Area,
   Bar,
   BarChart,
   CartesianGrid,
+  ComposedChart,
   Line,
-  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 import { Panel, EmptyNote } from "./ui";
+import { Insight } from "./insight";
 import {
-  CHART_AXIS_STROKE,
+  CHART_AREA_OPACITY,
+  CHART_AXIS_PROPS,
   CHART_AXIS_TICK,
   CHART_GRID_STROKE,
   CHART_SCORE_LINE_COLOR,
-  CHART_TOOLTIP_CONTENT_STYLE,
+  CHART_TOOLTIP_BAR_CURSOR,
+  CHART_TOOLTIP_LINE_CURSOR,
+  CHART_Y_AXIS_WIDTH,
+  SCORECARD_TICKS,
   formatChartDates,
 } from "./chart-theme";
+import {
+  ChartTooltipContent,
+  SCORE_ACTIVE_DOT,
+  categoryTick,
+  scoreSeriesDot,
+  scorecardBar,
+} from "./chart-marks";
 import type { PatternsData } from "@/lib/patterns";
 
 const CONSISTENCY_LABEL: Record<string, string> = {
-  stable: "אתה עקבי — עקביות היא סמן היכר של מצטיינים (Gong Labs)",
+  // No-break space: "(Gong Labs)" never wraps, so its brackets stay together in the RTL line.
+  stable: "אתה עקבי. עקביות היא סמן היכר של מצטיינים (Gong\u00A0Labs)",
   somewhat_variable: "יחס הדיבור שלך משתנה במידה בין שיחות",
-  highly_variable: "יחס הדיבור שלך משתנה מאוד בין שיחות — נסה לשמור על עקביות",
+  highly_variable: "יחס הדיבור שלך משתנה מאוד בין שיחות. נסה לשמור על עקביות",
 };
 
 // D7: same stagger convention as analysis-sections.tsx's own DELAY helper.
@@ -54,18 +68,31 @@ export function PatternsView({ data }: { data: Extract<PatternsData, { eligible:
       : "";
 
   return (
-    <div className="mt-8 space-y-6">
+    <div className="space-y-6">
       <div className="animate-fade-up" style={DELAY(0)}>
-        <Panel eyebrow="מגמה" title="ציוני קטגוריות — ממוצע">
+        <Panel eyebrow="מגמה" title="ממוצע ציוני קטגוריות">
           <div className="h-64 w-full" dir="ltr" role="img" aria-label={categorySummary}>
             <div aria-hidden="true" className="h-full w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={categoryAverages}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_STROKE} />
-                  <XAxis dataKey="label" stroke={CHART_AXIS_STROKE} tick={CHART_AXIS_TICK} />
-                  <YAxis domain={[0, 5]} stroke={CHART_AXIS_STROKE} tick={CHART_AXIS_TICK} />
-                  <Tooltip contentStyle={CHART_TOOLTIP_CONTENT_STYLE} />
-                  <Bar dataKey="average" name="ממוצע" fill={CHART_SCORE_LINE_COLOR} radius={[4, 4, 0, 0]} />
+                <BarChart data={categoryAverages} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
+                  <CartesianGrid vertical={false} stroke={CHART_GRID_STROKE} />
+                  {/* interval 0 + a wrapping tick: every category keeps its label. */}
+                  <XAxis
+                    dataKey="label"
+                    {...CHART_AXIS_PROPS}
+                    tick={categoryTick}
+                    interval={0}
+                    height={48}
+                  />
+                  <YAxis
+                    domain={[0, 5]}
+                    ticks={SCORECARD_TICKS}
+                    width={CHART_Y_AXIS_WIDTH}
+                    {...CHART_AXIS_PROPS}
+                    tick={CHART_AXIS_TICK}
+                  />
+                  <Tooltip content={ChartTooltipContent} cursor={CHART_TOOLTIP_BAR_CURSOR} />
+                  <Bar dataKey="average" name="ממוצע" maxBarSize={40} shape={scorecardBar} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -79,19 +106,44 @@ export function PatternsView({ data }: { data: Extract<PatternsData, { eligible:
             <div className="h-56 w-full" dir="ltr" role="img" aria-label={trendSummary}>
               <div aria-hidden="true" className="h-full w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={trendData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_STROKE} />
-                    <XAxis dataKey="date" stroke={CHART_AXIS_STROKE} tick={CHART_AXIS_TICK} />
-                    <YAxis domain={[0, 5]} stroke={CHART_AXIS_STROKE} tick={CHART_AXIS_TICK} />
-                    <Tooltip contentStyle={CHART_TOOLTIP_CONTENT_STYLE} />
-                    <Line
-                      type="monotone"
+                  <ComposedChart data={trendData} margin={{ top: 20, right: 16, bottom: 0, left: 0 }}>
+                    <CartesianGrid vertical={false} stroke={CHART_GRID_STROKE} />
+                    <XAxis
+                      dataKey="date"
+                      {...CHART_AXIS_PROPS}
+                      tick={CHART_AXIS_TICK}
+                      minTickGap={24}
+                      interval="preserveStartEnd"
+                    />
+                    <YAxis
+                      domain={[0, 5]}
+                      ticks={SCORECARD_TICKS}
+                      width={CHART_Y_AXIS_WIDTH}
+                      {...CHART_AXIS_PROPS}
+                      tick={CHART_AXIS_TICK}
+                    />
+                    <Tooltip content={ChartTooltipContent} cursor={CHART_TOOLTIP_LINE_CURSOR} />
+                    <Area
+                      type="linear"
                       dataKey="score"
+                      stroke="none"
+                      fill={CHART_SCORE_LINE_COLOR}
+                      fillOpacity={CHART_AREA_OPACITY}
+                      tooltipType="none"
+                      activeDot={false}
+                    />
+                    {/* name: the same series word ScoreChart uses; without it the
+                        tooltip showed the raw data key "score". */}
+                    <Line
+                      type="linear"
+                      dataKey="score"
+                      name="ציון"
                       stroke={CHART_SCORE_LINE_COLOR}
                       strokeWidth={2}
-                      dot={{ r: 3, fill: CHART_SCORE_LINE_COLOR }}
+                      dot={scoreSeriesDot}
+                      activeDot={SCORE_ACTIVE_DOT}
                     />
-                  </LineChart>
+                  </ComposedChart>
                 </ResponsiveContainer>
               </div>
             </div>
@@ -103,10 +155,10 @@ export function PatternsView({ data }: { data: Extract<PatternsData, { eligible:
         <Panel eyebrow="עקביות" title="יחס דיבור/הקשבה">
           {data.talkRatioStats ? (
             <div>
-              <p dir="ltr" className="font-mono text-2xl font-bold tabular-nums text-primary">
+              <p dir="ltr" className="font-mono text-2xl font-bold tabular-nums text-foreground">
                 {data.talkRatioStats.average}%
               </p>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm leading-relaxed text-zinc-400">
                 {CONSISTENCY_LABEL[data.talkRatioStats.consistency]}
               </p>
             </div>
@@ -123,26 +175,28 @@ export function PatternsView({ data }: { data: Extract<PatternsData, { eligible:
               {data.findings.map((f) => (
                 <li
                   key={f.id}
-                  className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4 text-sm text-zinc-300"
+                  className="rounded-lg bg-elevated p-4 text-sm leading-relaxed text-zinc-300"
                 >
                   {f.message}
                 </li>
               ))}
             </ul>
           ) : (
-            <EmptyNote>לא זוהו דפוסים חוזרים משמעותיים עדיין — המשך להעלות שיחות.</EmptyNote>
+            <EmptyNote>לא זוהו דפוסים חוזרים משמעותיים עדיין. המשך להעלות שיחות.</EmptyNote>
           )}
         </Panel>
       </div>
 
       {data.coaching && (
         <div className="animate-fade-up" style={DELAY(4)}>
-          <Panel title="אימון מבוסס דפוסים" className="border-primary/25 bg-primary/5">
-            <p className="text-sm text-zinc-300">{data.coaching.finding.message}</p>
-            <p className="mt-3 font-medium text-zinc-100">
-              בשבוע הקרוב: {data.coaching.action}
-            </p>
-            <p className="mt-1 text-sm text-zinc-400">{data.coaching.how}</p>
+          {/* The insight voice (amber), as on the analysis screen; it was a
+              blue box that read like a link. */}
+          <Panel title="אימון מבוסס דפוסים">
+            <p className="text-body text-zinc-300">{data.coaching.finding.message}</p>
+            <Insight label="בשבוע הקרוב" className="mt-4">
+              <p className="text-body font-medium text-zinc-100">{data.coaching.action}</p>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-400">{data.coaching.how}</p>
+            </Insight>
           </Panel>
         </div>
       )}

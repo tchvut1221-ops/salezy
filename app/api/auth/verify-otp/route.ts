@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   const ip = getClientIp(req);
   if (!(await checkRateLimit("verify", { ip, email }))) {
     return NextResponse.json(
-      { error: "יותר מדי ניסיונות. נסה שוב בעוד דקה." },
+      { error: "יותר מדי ניסיונות. נסו שוב בעוד דקה." },
       { status: 429 }
     );
   }
@@ -61,7 +61,7 @@ export async function POST(req: Request) {
   if (linkError || !link) {
     // Message only — the full error object can carry request context (email).
     console.error("[verify-otp] generateLink failed:", linkError?.message);
-    return NextResponse.json({ error: "ההתחברות נכשלה. נסה שוב." }, { status: 500 });
+    return NextResponse.json({ error: "ההתחברות נכשלה. נסו שוב." }, { status: 500 });
   }
 
   const supabase = await createClient();
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
   });
   if (verifyError) {
     console.error("[verify-otp] verifyOtp failed:", verifyError.message);
-    return NextResponse.json({ error: "ההתחברות נכשלה. נסה שוב." }, { status: 500 });
+    return NextResponse.json({ error: "ההתחברות נכשלה. נסו שוב." }, { status: 500 });
   }
 
   await admin
